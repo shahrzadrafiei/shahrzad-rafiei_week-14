@@ -1,15 +1,18 @@
+import { useContacts } from "../context/ContactsContext";
 import styles from "./Toolbar.module.css";
 
-function Toolbar({
-  search,
-  searchHandler,
-  hasContacts,
-  selectMode,
-  selectedCount,
-  toggleSelectMode,
-  selectAllHandler,
-  deleteSelectedHandler,
-}) {
+function Toolbar() {
+  const {
+    search,
+    searchHandler,
+    contacts,
+    selectMode,
+    selectedIds,
+    toggleSelectMode,
+    selectAllHandler,
+    deleteSelectedHandler,
+  } = useContacts();
+
   return (
     <div className={styles.container}>
       <input
@@ -20,21 +23,23 @@ function Toolbar({
         onChange={searchHandler}
       />
 
-      {hasContacts && (
+      {contacts.length > 0 && (
         <div className={styles.buttons}>
           <button onClick={toggleSelectMode}>
             {selectMode ? "انصراف" : "انتخاب"}
           </button>
 
-          {selectMode && <button onClick={selectAllHandler}>انتخاب همه</button>}
+          {selectMode && (
+            <button onClick={selectAllHandler}>انتخاب همه</button>
+          )}
 
           {selectMode && (
             <button
               className={styles.danger}
-              disabled={!selectedCount}
+              disabled={!selectedIds.length}
               onClick={deleteSelectedHandler}
             >
-              حذف انتخاب شده‌ها ({selectedCount})
+              حذف انتخاب شده‌ها ({selectedIds.length})
             </button>
           )}
         </div>
